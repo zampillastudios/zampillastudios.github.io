@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zampilla Studios — By a fan, for fun.</title>
+<meta name="description" content="Zampilla Studios — independent non-commercial fan games and indie projects. Home of DCC Game." />
+<style>
+  :root {
+    --bg: #17131a;
+    --surface: #221c24;
+    --surface2: #2a2229;
+    --border: rgba(255, 217, 138, 0.18);
+    --text: #f3ede4;
+    --muted: #b8afa2;
+    --gold: #ffd98a;
+    --amber: #e8871e;
+    --ember: #ff8a1e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #17131a;
+    position: relative;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .hero-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+  }
+  .tagline {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .tagline strong { color: var(--gold); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: rgba(255, 217, 138, 0.08);
+    color: var(--gold);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .btn:hover { background: rgba(255, 217, 138, 0.16); transform: translateY(-1px); }
+  .btn.primary {
+    background: linear-gradient(180deg, var(--gold), var(--amber));
+    color: #17131a;
+    border-color: transparent;
+  }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .section-title {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .notice {
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255, 138, 30, 0.06);
+    border: 1px solid rgba(255, 138, 30, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="stage">
+      <canvas id="intro" width="160" height="90" aria-label="Zampilla Studios animated forge intro"></canvas>
+    </div>
+    <div class="hero-bar">
+      <div class="tagline"><strong>Zampilla Studios</strong> — Indie &amp; fan games forged for fun.</div>
+      <button class="btn" id="replay" type="button">Replay Forge Intro</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Games</div>
+    <div class="grid">
+      <article class="card">
+        <h2>DCC Game — Floor 1</h2>
+        <div class="badges">
+          <span class="badge">Free</span>
+          <span class="badge">Web &amp; Android</span>
+          <span class="badge">Retro Turn-Based RPG</span>
+        </div>
+        <p>An unofficial, non-commercial fan RPG inspired by <em>Dungeon Crawler Carl</em>. Survive Floor 1 with Carl and Princess Donut — featuring classic dungeon crawling, tactical boss fights, custom pixel art, original synth/rock soundtrack, and optional Live AI NPCs.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://rob90.itch.io/dcc-game" target="_blank" rel="noopener">Play Free on itch.io</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>More in the Forge</h2>
+        <div class="badges">
+          <span class="badge">In Development</span>
+          <span class="badge">By a Fan, For Fun</span>
+        </div>
+        <p>New prototypes, Floor 2 adventures, and small passion projects are always heating up on the anvil. Check back soon or drop a note if you want to playtest early builds.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:zampillastudios@gmail.com">Say Hello</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Fan Project Notice:</strong> DCC Game is an unofficial, non-commercial fan project made purely for fun. It is not for sale, has no ads or monetisation, and is not affiliated with or endorsed by Matt Dinniman or his publishers. Please support the official <em>Dungeon Crawler Carl</em> books and audiobooks!
+  </div>
+
+  <footer>
+    &copy; Zampilla Studios &middot; <a href="mailto:zampillastudios@gmail.com">zampillastudios@gmail.com</a>
+  </footer>
+</main>
+
+<script>
+const D = {
+  bg: "#17131a", floor: "#2a2229", brick: "#1f1a22", ink: "#07050a",
+  body: "#f0641e", belly: "#ffc04a", glove: "#7a4c28", cuff: "#a87442",
+  metal: "#57525f", metal2: "#8d8894", wood: "#6b4427", hot: "#ff8a1e",
+  hot2: "#ffe08a", flash: "#4a2a1c", hearth: "#361c18", hearth2: "#6b2a19",
+  motto: "#cbbfae", white: "#ffffff", w1: "#ffd98a", w2: "#e8871e"
+};
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const DP = Object.values(D).map(hex);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const out = x => 1 - Math.pow(1 - x, 3);
+const inn = x => x * x * x;
+const back = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+const mix = (a, b, x) => a + (b - a) * x;
+const HIT = 1.15;
+const G = {
+  A:"01110 10001 10001 11111 10001 10001 10001", B:"11110 10001 10001 11110 10001 10001 11110",
+  D:"11110 10001 10001 10001 10001 10001 11110", F:"11111 10000 10000 11110 10000 10000 10000",
+  I:"11111 00100 00100 00100 00100 00100 11111", L:"10000 10000 10000 10000 10000 10000 11111",
+  M:"10001 11011 10101 10001 10001 10001 10001", N:"10001 11001 11101 10111 10011 10001 10001",
+  O:"01110 10001 10001 10001 10001 10001 01110", P:"11110 10001 10001 11110 10000 10000 10000",
+  R:"11110 10001 10001 11110 10100 10010 10001", S:"01111 10000 10000 01110 00001 00001 11110",
+  T:"11111 00100 00100 00100 00100 00100 00100", U:"10001 10001 10001 10001 10001 10001 01110",
+  Y:"10001 10001 01010 00100 00100 00100 00100", Z:"11111 00001 00010 00100 01000 10000 11111",
+  ",":"00000 00000 00000 00000 00100 00100 01000", ".":"00000 00000 00000 00000 00000 00100 00100",
+  " ":"00000 00000 00000 00000 00000 00000 00000"
+};
+function glyph(c, ch, x, y, u, a, b) {
+  (G[ch] || G[" "]).split(" ").forEach((r, j) => [...r].forEach((v, i) => {
+    if (v === "1") { c.fillStyle = j < 4 ? a : b; c.fillRect(x + i * u, y + j * u, u, u); }
+  }));
+}
+function drawText(c, str, cx, y, u, gap, a, b) {
+  const w = str.length * (5 * u + gap) - gap;
+  const x0 = Math.round((cx - w / 2) / 2) * 2;
+  for (let i = 0; i < str.length; i++) glyph(c, str[i], x0 + i * (5 * u + gap), y, u, a, b);
+}
+function path(c, d, fill, ink, w = 4) {
+  const p = new Path2D(d);
+  if (ink) { c.strokeStyle = ink; c.lineWidth = w; c.stroke(p); }
+  if (fill) { c.fillStyle = fill; c.fill(p); }
+}
+function limb(c, p, x0, y0, cx, cy, x1, y1) {
+  c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x1, y1);
+  c.strokeStyle = p.ink; c.lineWidth = 17; c.stroke();
+  c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x1, y1);
+  c.strokeStyle = p.body; c.lineWidth = 10; c.stroke();
+}
+function glove(c, p, x, y, a) {
+  c.save(); c.translate(x, y); c.rotate(a);
+  path(c, "M-13 -7H-7V7H-13Z", p.cuff, p.ink, 5);
+  path(c, "M-8 -8Q2 -12 8 -6Q12 0 8 6Q2 12 -8 8Z", p.glove, p.ink, 5);
+  c.restore();
+}
+function hammer(c, p, x, y, a) {
+  c.save(); c.translate(x, y); c.rotate(a);
+  path(c, "M-15 -3.5H34V3.5H-15Z", p.wood, p.ink, 5);
+  path(c, "M29 -15H47V15H29Z", p.metal, p.ink, 5);
+  path(c, "M29 -15H47V-10H29ZM29 10H47V15H29Z", p.metal2);
+  c.restore();
+}
+function anvil(c, p, ax, ay, scale, heat, barW = 28) {
+  c.save(); c.translate(ax, ay); c.scale(scale, scale);
+  path(c, "M-38 0H38V12Q15 14 13 24V30H24V40H-24V30H-13V24Q-15 14 -38 12Z", p.metal, p.ink, 6);
+  path(c, "M-33 2H33V6H-33Z", p.metal2); c.restore();
+  const hw = barW / 2, barY = ay - 8 * (scale / 0.74), barH = 7 * (scale / 0.74);
+  path(c, `M${ax - hw} ${barY}H${ax + hw}V${barY + barH}H${ax - hw}Z`, heat > 0.45 ? p.hot2 : p.hot, p.ink, 4);
+  c.fillStyle = p.hot2; c.fillRect(ax - hw * 0.55, barY + 1.5, barW * 0.55, 2);
+}
+function sparkChar(c, p, ox, oy, o) {
+  const sw = o.sway; c.save(); c.translate(ox, oy); c.scale(o.sx, o.sy); c.translate(-112, -102);
+  limb(c, p, 90, 68, 70, 68, 67, 80); glove(c, p, 66, 87, 1.7);
+  c.save(); hammer(c, p, o.hx, o.hy, o.ha); c.restore();
+  limb(c, p, 134, 72, 150, 74, o.hx - 4, o.hy + 4);
+  path(c, "M96 86H105V98H96ZM119 86H128V98H119Z", p.body, p.ink, 5);
+  path(c, "M88 102Q88 92 98 92H107V102ZM117 102V92H126Q136 92 136 102Z", p.glove, p.ink, 5);
+  path(c, `M${112 + sw} 12Q${115 + sw * .6} 28 131 37Q135 32 ${134 + sw * .8} 24Q147 42 144 62Q141 91 112 91Q83 91 80 62Q79 46 ${89 + sw * .7} 32Q91 41 97 43Q109 30 ${112 + sw} 12Z`, p.body, p.ink, 7);
+  path(c, `M${114 + sw * .5} 38Q117 48 128 54Q136 61 133 70Q129 85 112 85Q93 85 91 69Q91 58 100 53Q112 49 ${114 + sw * .5} 38Z`, p.belly);
+  const ey = 63; c.fillStyle = p.ink;
+  for (const x of [103, 124]) {
+    if (o.blink) c.fillRect(x - 5, ey - 1, 10, 3);
+    else { c.beginPath(); c.arc(x, ey, 5.5, 0, 7); c.fill(); c.fillStyle = p.white; c.beginPath(); c.arc(x + 2, ey - 2, 2.1, 0, 7); c.fill(); c.fillStyle = p.ink; }
+  }
+  path(c, o.open ? "M105 71H122Q120 81 113.5 81Q107 81 105 71Z" : "M107 72Q113.5 80 120 72Z", p.ink, p.ink, 3);
+  glove(c, p, o.hx, o.hy, o.ha - 0.35); c.restore();
+}
+function star(c, x, y, r, col) {
+  c.fillStyle = col; const s = Math.max(2, Math.round(r / 2) * 2);
+  c.fillRect(Math.round((x - s / 2) / 2) * 2, Math.round((y - s / 2) / 2) * 2, s, s);
+}
+function render(c, t) {
+  const p = D; c.lineJoin = c.lineCap = "round";
+  c.fillStyle = p.bg; c.fillRect(0, 0, 320, 180);
+  const hit = t - HIT, fl = hit >= 0 ? 1 - seg(hit, 0, 0.22) : 0;
+  const cam = mix(34, 0, out(seg(t, HIT + 0.1, HIT + 0.6)));
+  const sh = hit >= 0 && hit < 0.26 ? Math.sin(hit * 95) * 5 * (1 - hit / 0.26) : 0;
+  c.save(); c.translate(0, cam + sh);
+  c.fillStyle = p.brick;
+  for (let r = -4; r < 5; r++) for (let i = -1; i < 9; i++) c.fillRect(i * 44 + (r & 1 ? 22 : 0), r * 22 - 8, 40, 18);
+  const flicker = 1 + Math.sin(t * 17) * 0.08 + fl * 0.35;
+  c.fillStyle = p.hearth; c.beginPath(); c.arc(212, 74, 52 * flicker, Math.PI, 0); c.lineTo(264, 102); c.lineTo(160, 102); c.closePath(); c.fill();
+  c.fillStyle = p.hearth2; c.beginPath(); c.arc(212, 78, 30 * flicker, Math.PI, 0); c.lineTo(242, 102); c.lineTo(182, 102); c.closePath(); c.fill();
+  c.strokeStyle = p.ink; c.lineWidth = 5; c.beginPath(); c.arc(212, 74, 46, Math.PI, 0); c.stroke();
+  if (fl > 0) {
+    c.fillStyle = p.flash; c.beginPath(); c.arc(212, 64, mix(145, 48, fl), 0, 7); c.fill();
+    c.strokeStyle = p.hot2; c.lineWidth = 4; c.beginPath(); c.arc(212, 64, mix(16, 98, 1 - fl), 0, 7); c.stroke();
+  }
+  c.fillStyle = p.bg; c.fillRect(0, 102, 320, 120); c.fillStyle = p.floor; c.fillRect(0, 102, 320, 4);
+  const drop = seg(t, 0.04, 0.34), pop = seg(t, 0.34, 0.68);
+  if (drop < 1) { const y = mix(-30, 96, inn(drop)); star(c, 106, y, 10, p.hot); star(c, 106, y - 14, 6, p.hot2); }
+  anvil(c, p, 212, 70, 0.82, fl, 28);
+  if (pop > 0) {
+    const s = back(pop), up = out(seg(t, 0.66, 0.98)), dn = inn(seg(t, 1.01, HIT)), rec = out(seg(t, HIT + 0.14, HIT + 0.6));
+    let hx = mix(168, 152, up), hy = mix(52, 36, up), ha = mix(-0.65, -1.55, up);
+    hx = mix(hx, 173, dn); hy = mix(hy, 49, dn); ha = mix(ha, 0.04, dn);
+    hx = mix(hx, 168, rec); hy = mix(hy, 52, rec); ha = mix(ha, -0.62, rec);
+    const q = up * (1 - dn) * 0.08 - dn * (1 - rec) * 0.12, idle = t > 2 ? Math.sin((t - 2) * 5) * 0.015 : 0;
+    sparkChar(c, p, 106, 102, { hx, hy, ha, sx: s * (1 - q - idle), sy: s * (1 + q + idle), sway: Math.sin(t * 10) * 2.6, blink: (t > 0.98 && t < 1.2) || (t > 3.1 && t < 3.22), open: t > HIT });
+  }
+  if (hit > 0 && hit < 1.05) {
+    for (let i = 0; i < 20; i++) {
+      const a = -Math.PI * (0.04 + 0.92 * i / 19), v = 60 + (i * 43 % 70);
+      star(c, 212 + Math.cos(a) * v * hit * 1.5, 62 + Math.sin(a) * v * hit * 1.5 + 110 * hit * hit, (4 + i % 3 * 2) * (1 - hit / 1.1), i % 3 === 0 ? p.white : (i % 2 ? p.hot2 : p.hot));
+    }
+  }
+  c.restore();
+  if (hit > 0) {
+    const W = "ZAMPILLA";
+    for (let i = 0; i < W.length; i++) {
+      const u = seg(hit, 0.08 + i * 0.045, 0.46 + i * 0.045); if (u <= 0) continue;
+      const e = out(u), tx = 38 + i * 32, cx = tx + 10;
+      const X = mix(212, cx, e), Y = mix(64 + cam, 118, e) - Math.sin(e * Math.PI) * 46;
+      if (u < 0.72) star(c, X, Y, 9, i % 2 ? p.hot2 : p.hot);
+      else { const s = back(seg(u, 0.72, 1)); glyph(c, W[i], tx, Math.round((104 - (1 - s) * 8) / 2) * 2, 4, p.w1, p.w2); }
+    }
+    const bar = out(seg(hit, 0.48, 0.84));
+    if (bar > 0) { const bw = Math.round(bar * 256 / 2) * 2; c.fillStyle = p.hot; c.fillRect(160 - bw / 2, 136, bw, 2); c.fillStyle = p.hot2; c.fillRect(160 - Math.round(bw * 0.35), 136, Math.round(bw * 0.7), 2); }
+    const st = seg(hit, 0.62, 0.96);
+    if (st > 0) { const S = "STUDIOS", n = Math.ceil(st * S.length); drawText(c, S.slice(0, n) + " ".repeat(S.length - n), 160, 142, 2, 12, p.hot2, p.hot); }
+    const m = seg(hit, 1.04, 1.36);
+    if (m > 0) { const T = "BY A FAN, FOR FUN.", n = Math.ceil(m * T.length); drawText(c, T.slice(0, n) + " ".repeat(T.length - n), 160, 162, 2, 2, p.motto, p.motto); }
+  }
+}
+const cv = document.getElementById("intro"), ctx = cv.getContext("2d");
+const buf = document.createElement("canvas"); buf.width = 160; buf.height = 90;
+const bc = buf.getContext("2d", { willReadFrequently: true });
+function drawFrame(t) {
+  bc.setTransform(0.5, 0, 0, 0.5, 0, 0); render(bc, Math.floor(t * 15) / 15);
+  const im = bc.getImageData(0, 0, 160, 90), d = im.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let best = 1e9, k = DP[0];
+    for (const q of DP) { const e = (d[i] - q[0]) ** 2 + (d[i + 1] - q[1]) ** 2 + (d[i + 2] - q[2]) ** 2; if (e < best) { best = e; k = q; } }
+    d[i] = k[0]; d[i + 1] = k[1]; d[i + 2] = k[2];
+  }
+  bc.setTransform(1, 0, 0, 1, 0, 0); bc.putImageData(im, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(buf, 0, 0);
+}
+let t = 2.8, last = performance.now();
+document.getElementById("replay").onclick = () => { t = 0; };
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  t = Math.min(3.55, t + dt);
+  drawFrame(t);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
